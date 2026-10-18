@@ -2368,7 +2368,7 @@ Transform:
   m_GameObject: {fileID: 341689170}
   serializedVersion: 2
   m_LocalRotation: {x: 1.11022296e-17, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12.45, y: 0.00010204, z: 23.017}
+  m_LocalPosition: {x: -9.29, y: 0.00010204, z: 23.017}
   m_LocalScale: {x: 1, y: 1, z: 3.0140753}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3952,10 +3952,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TennisBotAI
   playerTransform: {fileID: 894658546}
-  botMoveSpeed: 6.57
-  recoverySpeed: 3.54
-  maxCourtWidth: 3.5
-  hitReach: 1.72
+  botMoveSpeed: 8.03
+  recoverySpeed: 4.14
+  maxCourtWidth: 7.18
+  hitReach: 2.21
   innerSafeRadius: 0.479
   outerZoneRadius: 1.3
   forwardOffset: 0.8
@@ -4448,7 +4448,7 @@ Transform:
   m_GameObject: {fileID: 592611597}
   serializedVersion: 2
   m_LocalRotation: {x: 1.11022296e-17, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13, y: 0.00010204, z: 23.439}
+  m_LocalPosition: {x: 11.58, y: 0.00010204, z: 23.439}
   m_LocalScale: {x: 1, y: 1, z: 3.0140753}
   m_ConstrainProportionsScale: 0
   m_Children: []
