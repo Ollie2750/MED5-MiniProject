@@ -4,28 +4,29 @@ using UnityEngine;
 public class ArcadeRacket : MonoBehaviour
 {
     [Header("Mål (Væggen eller Botten)")]
-    [Tooltip("Træk din væg eller bot herind (GameModeSwitcher sætter den automatisk)")]
     public Transform targetWall;
 
+    [Header("Lyd når ketcheren rammer bolden")]
+    [Tooltip("Træk din ketcher-slaglyd herind")]
+    public AudioClip racketHitSound;
+    [Range(0.1f, 1.0f)]
+    public float hitSoundVolume = 1.0f;
+    private AudioSource audioSource;
+
     [Header("Hvor nemt skal den ryge over nettet?")]
-    [Tooltip("Jo KORTERE tid (fx 0.9 sek), jo hårdere og fladere flyver bolden. Jo LÆNGERE tid (fx 1.3 sek), jo højere en bue laver den over nettet!")]
     [Range(0.6f, 1.8f)]
     public float baseFlightTimeToTarget = 1.15f;
 
-    [Tooltip("Hvor meget et hårdt sving gør skuddet hurtigere (fladere smash)")]
     [Range(0.0f, 0.5f)]
     public float swingSpeedBonus = 0.3f;
 
-    [Tooltip("Hvilken højde bolden sigter efter henne ved botten/væggen (1.2 = lige over net-højde)")]
     [Range(0.3f, 2.5f)]
     public float targetHeightAtDestination = 1.2f;
 
     [Header("Retnings-Hjælp (Sigt mod banen)")]
-    [Tooltip("Hvor meget ketcheren hjælper med at sigte mod midten af banen")]
     [Range(0.2f, 1.0f)]
     public float wallAimAssist = 0.55f;
 
-    [Tooltip("Maks vinkel i grader bolden må afvige til højre/venstre (så den aldrig ryger ud af banen)")]
     [Range(5f, 40f)]
     public float maxSideAngle = 22f;
 
@@ -34,6 +35,18 @@ public class ArcadeRacket : MonoBehaviour
     private Collider racketCollider;
     private float lastHitTime;
     private float hitCooldown = 0.25f;
+
+    void Awake()
+    {
+        // Opret eller find 3D AudioSource direkte på ketcheren
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+        audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 1.0f; // Lyden kommer direkte fra din hånd i VR
+    }
 
     void Start()
     {
@@ -76,6 +89,17 @@ public class ArcadeRacket : MonoBehaviour
             StartCoroutine(TemporarilyIgnoreCollision(collision.collider, hitCooldown));
         }
 
+        // Beregn sving-kraft (fra 0 til 1)
+        float swingPower01 = Mathf.Clamp01(calculatedVelocity.magnitude / 8f);
+
+        // Afspil slag-lyd på ketcheren (hårdere sving = lidt højere lyd og sprødere pitch)
+        if (racketHitSound != null && audioSource != null)
+        {
+            audioSource.pitch = Mathf.Lerp(0.9f, 1.15f, swingPower01) + Random.Range(-0.04f, 0.04f);
+            float dynamicVolume = Mathf.Lerp(0.6f, 1.0f, swingPower01) * hitSoundVolume;
+            audioSource.PlayOneShot(racketHitSound, dynamicVolume);
+        }
+
         // 1. Find afstanden og retningen hele vejen ned til botten/væggen
         Vector3 forwardToTarget;
         float distanceToTarget = 10f;
@@ -94,7 +118,7 @@ public class ArcadeRacket : MonoBehaviour
             forwardToTarget.Normalize();
         }
 
-        // 2. Find spillerens vandrette sving-retning (højre/venstre placering)
+        // 2. Find spillerens vandrette sving-retning
         Vector3 swingXZ = new Vector3(calculatedVelocity.x, 0f, calculatedVelocity.z);
         if (Vector3.Dot(swingXZ, forwardToTarget) < 0f)
         {
@@ -107,7 +131,6 @@ public class ArcadeRacket : MonoBehaviour
             desiredHorizontalDir = Vector3.Lerp(swingXZ.normalized, forwardToTarget, wallAimAssist).normalized;
         }
 
-        // Lås vinklen så skuddet altid bliver inde på banen
         float maxRadians = maxSideAngle * Mathf.Deg2Rad;
         Vector3 finalHorizontalDir = Vector3.RotateTowards(forwardToTarget, desiredHorizontalDir, maxRadians, 0f).normalized;
 
@@ -116,12 +139,10 @@ public class ArcadeRacket : MonoBehaviour
         Vector3 endPos = startPos + (finalHorizontalDir * distanceToTarget);
         endPos.y = targetHeightAtDestination;
 
-        // 4. Hvis man svinger hårdt, flyver bolden hurtigere (kortere flyvetid = hårdere skud)
-        float swingPower01 = Mathf.Clamp01(calculatedVelocity.magnitude / 8f);
+        // 4. Beregn flyvetid og kastebue
         float flightTime = baseFlightTimeToTarget - (swingPower01 * swingSpeedBonus);
         flightTime = Mathf.Max(0.55f, flightTime);
 
-        // 5. Beregn den præcise kastebue (inkl. tyngdekraft), så bolden ALTID når hele vejen over nettet!
         Vector3 distance = endPos - startPos;
         Vector3 distanceXZ = new Vector3(distance.x, 0f, distance.z);
 

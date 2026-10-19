@@ -3,29 +3,69 @@ using UnityEngine;
 
 public class TennisBotAI : MonoBehaviour
 {
+    public enum BotDifficulty
+    {
+        Easy = 0,
+        Medium = 1,
+        Hard = 2,
+        Crazy = 3
+    }
+
+    [Header("Sværhedsgrad (Preset)")]
+    public BotDifficulty difficulty = BotDifficulty.Hard;
+    public bool usePresetValues = true;
+
+    [Header("Udseende pr. Sværhedsgrad (3D Materials)")]
+    [Tooltip("Valgfrit: Træk bottens MeshRenderer herind (finder den selv hvis tom)")]
+    public Renderer botRenderer;
+    public Material easyMaterial;
+    public Material mediumMaterial;
+    public Material hardMaterial;
+    public Material crazyMaterial;
+
+    [Header("Udseende pr. Sværhedsgrad (2D Sprites - Valgfrit)")]
+    [Tooltip("Valgfrit: Hvis din bot har en SpriteRenderer (fx et ansigt eller 2D-figur)")]
+    public SpriteRenderer botSpriteRenderer;
+    public Sprite easySprite;
+    public Sprite mediumSprite;
+    public Sprite hardSprite;
+    public Sprite crazySprite;
+
+    [Header("Lyd når botten rammer bolden")]
+    [Tooltip("Træk din lydfil (fx tennis-plop) herind")]
+    public AudioClip botHitSound;
+    [Range(0.1f, 1.0f)]
+    public float hitSoundVolume = 0.85f;
+    private AudioSource audioSource;
+
     [Header("Referencer")]
-    [Tooltip("Træk dit Main Camera (under XR Origin) herind")]
     public Transform playerTransform;
 
-    [Header("Bottens Bevægelse & Sværhedsgrad")]
-    [Range(1.5f, 12.0f)]
-    public float botMoveSpeed = 5.0f;
+    [Header("Bottens Fysik & Intelligens (Styres af Preset)")]
+    [Range(1.5f, 18.0f)]
+    public float botMoveSpeed = 10.5f;
+
+    [Range(1.0f, 12.0f)]
+    public float recoverySpeed = 6.5f;
 
     [Range(1.0f, 8.0f)]
-    public float recoverySpeed = 3.0f;
+    public float maxCourtWidth = 4.0f;
 
-    [Range(1.0f, 8.0f)]
-    public float maxCourtWidth = 3.5f;
+    [Range(0.5f, 3.0f)]
+    public float hitReach = 1.75f;
 
-    [Range(0.5f, 2.5f)]
-    public float hitReach = 1.25f;
+    [Range(0.0f, 1.0f)]
+    public float predictionAccuracy = 0.9f;
+
+    [Range(0.0f, 1.0f)]
+    public float cornerShotChance = 0.75f;
 
     [Header("Feltet omkring spilleren (Donut-Zone)")]
     [Range(0.2f, 1.0f)]
     public float innerSafeRadius = 0.45f;
 
     [Range(0.5f, 3.0f)]
-    public float outerZoneRadius = 1.3f;
+    public float outerZoneRadius = 1.35f;
 
     [Range(0.0f, 3.0f)]
     public float forwardOffset = 0.8f;
@@ -34,22 +74,39 @@ public class TennisBotAI : MonoBehaviour
     public float targetHeight = 0.9f;
 
     [Header("Tempo på bottens returslag")]
-    [Range(0.6f, 2.0f)]
-    public float returnFlightTime = 1.15f;
+    [Range(0.5f, 2.0f)]
+    public float returnFlightTime = 0.85f;
 
     [Range(0.0f, 0.3f)]
-    public float timeVariation = 0.15f;
+    public float timeVariation = 0.1f;
 
     private Vector3 baselineCenter;
     private Vector3 courtRightDir = Vector3.right;
     private Vector3 dirFromPlayerToBot = Vector3.forward;
     private float lastHitTime;
-    private float hitCooldown = 0.4f;
+    private float hitCooldown = 0.35f;
     private Vector3 originalScale;
 
-    // Quest-optimering: Vi gemmer den aktuelle bold og søger kun 10 gange i sekundet i stedet for hvert frame
     private Rigidbody trackedBall;
     private float nextSearchTime;
+    private int nextCornerSide = 1;
+    private BotDifficulty lastAppliedDifficulty;
+
+    void Awake()
+    {
+        // Find Renderer og SpriteRenderer automatisk, hvis de ikke er trukket ind
+        if (botRenderer == null) botRenderer = GetComponentInChildren<Renderer>();
+        if (botSpriteRenderer == null) botSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        // Opret eller find 3D AudioSource på botten
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+        audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 1.0f; // 1.0 = Ægte 3D-lyd i VR (kommer nede fra bottens ende af banen)
+    }
 
     void Start()
     {
@@ -60,11 +117,91 @@ public class TennisBotAI : MonoBehaviour
         {
             playerTransform = Camera.main.transform;
         }
+
+        if (usePresetValues)
+        {
+            ApplyDifficultyPreset(difficulty);
+        }
+    }
+
+    public void ApplyDifficultyPreset(BotDifficulty newDifficulty)
+    {
+        difficulty = newDifficulty;
+        lastAppliedDifficulty = newDifficulty;
+
+        switch (difficulty)
+        {
+            case BotDifficulty.Easy:
+                botMoveSpeed = 4.2f;
+                recoverySpeed = 2.5f;
+                hitReach = 1.2f;
+                returnFlightTime = 1.35f;
+                predictionAccuracy = 0.15f;
+                cornerShotChance = 0.0f;
+                ApplyBotVisuals(easyMaterial, easySprite, new Color(0.2f, 0.8f, 0.3f));
+                break;
+
+            case BotDifficulty.Medium:
+                botMoveSpeed = 7.0f;
+                recoverySpeed = 4.5f;
+                hitReach = 1.45f;
+                returnFlightTime = 1.05f;
+                predictionAccuracy = 0.55f;
+                cornerShotChance = 0.35f;
+                ApplyBotVisuals(mediumMaterial, mediumSprite, new Color(0.95f, 0.75f, 0.1f));
+                break;
+
+            case BotDifficulty.Hard:
+                botMoveSpeed = 10.8f;
+                recoverySpeed = 7.0f;
+                hitReach = 1.75f;
+                returnFlightTime = 0.85f;
+                predictionAccuracy = 0.90f;
+                cornerShotChance = 0.75f;
+                ApplyBotVisuals(hardMaterial, hardSprite, new Color(0.95f, 0.35f, 0.1f));
+                break;
+
+            case BotDifficulty.Crazy:
+                botMoveSpeed = 16.0f;
+                recoverySpeed = 10.5f;
+                hitReach = 2.15f;
+                returnFlightTime = 0.68f;
+                predictionAccuracy = 1.0f;
+                cornerShotChance = 1.0f;
+                ApplyBotVisuals(crazyMaterial, crazySprite, new Color(0.85f, 0.1f, 0.35f));
+                break;
+        }
+    }
+
+    private void ApplyBotVisuals(Material targetMat, Sprite targetSprite, Color fallbackColor)
+    {
+        // 1. Opdatér 3D Material (eller skift farve hvis intet Material er sat endnu)
+        if (botRenderer != null && !(botRenderer is SpriteRenderer))
+        {
+            if (targetMat != null)
+            {
+                botRenderer.material = targetMat;
+            }
+            else
+            {
+                botRenderer.material.color = fallbackColor;
+            }
+        }
+
+        // 2. Opdatér 2D Sprite (hvis botten bruger en SpriteRenderer)
+        if (botSpriteRenderer != null && targetSprite != null)
+        {
+            botSpriteRenderer.sprite = targetSprite;
+        }
     }
 
     void Update()
     {
-        // Sikkerhedstjek så scriptet ALDRIG kan crashe på Quest under opstart
+        if (usePresetValues && difficulty != lastAppliedDifficulty)
+        {
+            ApplyDifficultyPreset(difficulty);
+        }
+
         if (playerTransform == null)
         {
             if (Camera.main != null) playerTransform = Camera.main.transform;
@@ -73,28 +210,33 @@ public class TennisBotAI : MonoBehaviour
 
         UpdateCourtDirections();
 
-        // Søg kun efter nye bolde hvert 0.1 sekund (sparer 90% CPU på Quest 2)
         if (Time.time >= nextSearchTime)
         {
-            nextSearchTime = Time.time + 0.1f;
+            nextSearchTime = Time.time + 0.08f;
             trackedBall = FindIncomingBall();
         }
 
         if (trackedBall != null && trackedBall.gameObject.activeInHierarchy)
         {
-            Vector3 offsetFromCenter = trackedBall.transform.position - baselineCenter;
+            Vector3 targetBallPos = GetPredictedBallPosition(trackedBall);
+
+            Vector3 offsetFromCenter = targetBallPos - baselineCenter;
             float lateralOffset = Vector3.Dot(offsetFromCenter, courtRightDir);
             lateralOffset = Mathf.Clamp(lateralOffset, -maxCourtWidth, maxCourtWidth);
 
-            float targetY = Mathf.Clamp(trackedBall.transform.position.y, baselineCenter.y - 0.3f, baselineCenter.y + 0.8f);
+            float targetY = Mathf.Clamp(trackedBall.transform.position.y, baselineCenter.y - 0.3f, baselineCenter.y + 1.0f);
 
             Vector3 targetBotPos = baselineCenter + (courtRightDir * lateralOffset);
             targetBotPos.y = targetY;
 
             transform.position = Vector3.MoveTowards(transform.position, targetBotPos, botMoveSpeed * Time.deltaTime);
 
-            float distanceToBall = Vector3.Distance(transform.position, trackedBall.transform.position);
-            if (distanceToBall <= hitReach && Time.time - lastHitTime > hitCooldown)
+            Vector2 botXZ = new Vector2(transform.position.x, transform.position.z);
+            Vector2 ballXZ = new Vector2(trackedBall.transform.position.x, trackedBall.transform.position.z);
+            float horizontalDist = Vector2.Distance(botXZ, ballXZ);
+            float verticalDist = Mathf.Abs(transform.position.y - trackedBall.transform.position.y);
+
+            if (horizontalDist <= hitReach && verticalDist <= (hitReach * 1.4f) && Time.time - lastHitTime > hitCooldown)
             {
                 HitBallBack(trackedBall);
                 trackedBall = null;
@@ -102,9 +244,20 @@ public class TennisBotAI : MonoBehaviour
         }
         else
         {
-            // Løb tilbage mod midten
             transform.position = Vector3.MoveTowards(transform.position, baselineCenter, recoverySpeed * Time.deltaTime);
         }
+    }
+
+    private Vector3 GetPredictedBallPosition(Rigidbody ballRb)
+    {
+        float speedTowardsBot = Vector3.Dot(ballRb.linearVelocity, dirFromPlayerToBot);
+        if (speedTowardsBot <= 0.5f) return ballRb.transform.position;
+
+        float distToBaseline = Vector3.Dot(baselineCenter - ballRb.transform.position, dirFromPlayerToBot);
+        float timeToBaseline = Mathf.Clamp(distToBaseline / speedTowardsBot, 0f, 2.0f);
+
+        Vector3 predictedIntersection = ballRb.transform.position + (ballRb.linearVelocity * timeToBaseline);
+        return Vector3.Lerp(ballRb.transform.position, predictedIntersection, predictionAccuracy);
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -166,8 +319,15 @@ public class TennisBotAI : MonoBehaviour
 
         lastHitTime = Time.time;
 
-        Vector3 targetPoint = GetRandomPointInPlayerZone();
-        float flightTime = Mathf.Max(0.4f, returnFlightTime + Random.Range(-timeVariation, timeVariation));
+        // Afspil lyd når botten slår til bolden (med lidt tone-variation så det lyder ægte)
+        if (botHitSound != null && audioSource != null)
+        {
+            audioSource.pitch = Random.Range(0.92f, 1.08f);
+            audioSource.PlayOneShot(botHitSound, hitSoundVolume);
+        }
+
+        Vector3 targetPoint = GetSmartPointInPlayerZone();
+        float flightTime = Mathf.Max(0.45f, returnFlightTime + Random.Range(-timeVariation, timeVariation));
         
         ballRb.linearVelocity = CalculateBallisticVelocity(ballRb.transform.position, targetPoint, flightTime);
 
@@ -182,16 +342,28 @@ public class TennisBotAI : MonoBehaviour
         transform.localScale = originalScale;
     }
 
-    private Vector3 GetRandomPointInPlayerZone()
+    private Vector3 GetSmartPointInPlayerZone()
     {
         Vector3 zoneCenter = new Vector3(playerTransform.position.x, targetHeight, playerTransform.position.z) 
                              + (dirFromPlayerToBot * forwardOffset);
 
-        float randomAngle = Random.Range(0f, Mathf.PI * 2f);
-        float randomDistance = Random.Range(innerSafeRadius, outerZoneRadius);
+        if (Random.value < cornerShotChance)
+        {
+            nextCornerSide = -nextCornerSide;
+            float edgeDistance = Mathf.Lerp(innerSafeRadius, outerZoneRadius, Random.Range(0.82f, 1.0f));
+            float forwardJitter = Random.Range(-0.25f, 0.25f);
 
-        Vector3 offset = (courtRightDir * Mathf.Cos(randomAngle) + dirFromPlayerToBot * Mathf.Sin(randomAngle)) * randomDistance;
-        return zoneCenter + offset;
+            Vector3 aggressiveOffset = (courtRightDir * (nextCornerSide * edgeDistance)) + (dirFromPlayerToBot * forwardJitter);
+            return zoneCenter + aggressiveOffset;
+        }
+        else
+        {
+            float randomAngle = Random.Range(0f, Mathf.PI * 2f);
+            float randomDistance = Random.Range(innerSafeRadius, outerZoneRadius);
+
+            Vector3 offset = (courtRightDir * Mathf.Cos(randomAngle) + dirFromPlayerToBot * Mathf.Sin(randomAngle)) * randomDistance;
+            return zoneCenter + offset;
+        }
     }
 
     private Vector3 CalculateBallisticVelocity(Vector3 startPoint, Vector3 endPoint, float time)

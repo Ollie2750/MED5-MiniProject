@@ -3951,11 +3951,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa2513cd157b54bf2b11b9b1ddb5bfdb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TennisBotAI
+  difficulty: 2
+  usePresetValues: 1
+  botRenderer: {fileID: 0}
+  easyMaterial: {fileID: 2100000, guid: c9eab68a80c6f4c6db57a3c41a6d8ee8, type: 2}
+  mediumMaterial: {fileID: 2100000, guid: c9eab68a80c6f4c6db57a3c41a6d8ee8, type: 2}
+  hardMaterial: {fileID: 2100000, guid: c9eab68a80c6f4c6db57a3c41a6d8ee8, type: 2}
+  crazyMaterial: {fileID: 2100000, guid: c9eab68a80c6f4c6db57a3c41a6d8ee8, type: 2}
+  botSpriteRenderer: {fileID: 0}
+  easySprite: {fileID: 1195458779362535816, guid: 7dd73ef936ad941099e0860f4e342ff8, type: 3}
+  mediumSprite: {fileID: 0}
+  hardSprite: {fileID: -8930867415679126114, guid: 30a992620a446452da0c76ba70033f58, type: 3}
+  crazySprite: {fileID: 1195458779362535816, guid: 357146c6bac424aea9d2b21db71cda91, type: 3}
+  botHitSound: {fileID: 8300000, guid: 312a2ed03e92d49519f9210486d209cf, type: 3}
+  hitSoundVolume: 0.85
   playerTransform: {fileID: 894658546}
   botMoveSpeed: 8.03
   recoverySpeed: 4.14
   maxCourtWidth: 7.18
   hitReach: 2.21
+  predictionAccuracy: 0.9
+  cornerShotChance: 0.75
   innerSafeRadius: 0.479
   outerZoneRadius: 1.3
   forwardOffset: 0.8
@@ -4010,7 +4026,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: c9eab68a80c6f4c6db57a3c41a6d8ee8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4050,13 +4066,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 575092644}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.4, y: 1, z: 38.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!43 &580758045
 Mesh:
   m_ObjectHideFlags: 0
@@ -8100,10 +8116,11 @@ MonoBehaviour:
   spawnPoint: {fileID: 0}
   playerTransform: {fileID: 1396203669}
   spawnHeightOffset: 0.56
-  maxBalls: 10
-  maxDistanceFromPlayer: 212
+  maxBalls: 2
+  maxDistanceFromPlayer: 390
   takeThreshold: 0.35
   spawnDelay: 5
+  currentBallInBox: {fileID: 0}
 --- !u!64 &1324748791
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10912,11 +10929,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 597c2bac2a4f8432dbc3dc77217a3c08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameModeSwitcher
-  currentMode: 1
+  selectedMode: 1
+  selectedDifficulty: 2
   smartWallObject: {fileID: 2064198832}
   tennisBot: {fileID: 575092645}
   tennisNetObject: {fileID: 986117453}
   playerRacket: {fileID: 363618169311232440, guid: 8a46aef7934134098bee12ec7dafde3b, type: 3}
+  buttonSize: {x: 0.48, y: 0.32, z: 0.12}
+  buttonSpacing: 0.58
+  buttonClickSound: {fileID: 0}
+  interactorTransforms: []
 --- !u!65 &1903809849
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10933,8 +10955,8 @@ BoxCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 1
-  m_Enabled: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -10945,7 +10967,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1903809847}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -11004,8 +11026,8 @@ Transform:
   m_GameObject: {fileID: 1903809847}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25.57, y: 0.52, z: 4.09}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.93, y: 0.92, z: 20.77}
+  m_LocalScale: {x: 3.3953, y: 3.3953, z: 3.3953}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -12967,6 +12989,7 @@ MonoBehaviour:
   maxDistanceFromPlayer: 150
   takeThreshold: 0.35
   spawnDelay: 5
+  currentBallInBox: {fileID: 0}
 --- !u!64 &2116176984
 MeshCollider:
   m_ObjectHideFlags: 0
