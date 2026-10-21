@@ -47,6 +47,14 @@ public class ragDollTarget : MonoBehaviour
 
         SetRagdoll(false);
 
+        foreach (Rigidbody bodies in ragdollBodies)
+        {
+            bodies.solverIterations = 30;
+            bodies.solverVelocityIterations = 30;
+        }
+
+        Debug.Log("All Bodies Adjusted");
+
         //foreach (CharacterJoint joint in ragdollJoints)
         //{
         //    joint.twistLimitSpring.damper
