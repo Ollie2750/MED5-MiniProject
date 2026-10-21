@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 16f6730f1c5a62d459ed38c49796198c
+guid: bee5fe69f0df696478264342ebd92931
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
@@ -9,11 +9,6 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Carnival_Palette
     second: {fileID: 2100000, guid: ffb287eccb0114e41b9488579cee4d3d, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Star_Target
-    second: {fileID: 2100000, guid: 0ee2e76d3b5768745b083c2612fe4c2b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

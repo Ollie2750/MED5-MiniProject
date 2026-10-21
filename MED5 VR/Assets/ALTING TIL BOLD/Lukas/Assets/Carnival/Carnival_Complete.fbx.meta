@@ -1,9 +1,19 @@
 fileFormatVersion: 2
-guid: a56afbf62dee43a499d1ded69334e677
+guid: 31dc8561397b9204696deeaf78f46b2a
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Carnival_Palette
+    second: {fileID: 2100000, guid: ffb287eccb0114e41b9488579cee4d3d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Star_Target
+    second: {fileID: 2100000, guid: 0ee2e76d3b5768745b083c2612fe4c2b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -52,7 +62,7 @@ ModelImporter:
     keepQuads: 0
     weldVertices: 1
     bakeAxisConversion: 0
-    preserveHierarchy: 0
+    preserveHierarchy: 1
     skinWeightsMode: 0
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
