@@ -3047,7 +3047,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 05018766228695145aeb7622a82e2059, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.09
+      value: 10.28
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 05018766228695145aeb7622a82e2059, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3224,16 +3224,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 676518418}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f331fc7776ac32b4e8990b387ad02a6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ragDollTarget
   animator: {fileID: 676518419}
   damageForMaxKnockback: 100
-  baseKnockback: 4
-  maxKnockback: 15
-  upwardForce: 2
+  baseKnockback: 0.1
+  maxKnockback: 0.2
+  upwardForce: 0.1
   recoveryDelay: 1.5
   dmgText: {fileID: 589493416}
 --- !u!4 &676518422 stripped
@@ -6574,7 +6574,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 0
   m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1

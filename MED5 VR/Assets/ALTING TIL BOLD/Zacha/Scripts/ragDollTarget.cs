@@ -82,14 +82,23 @@ public class ragDollTarget : MonoBehaviour
 
         if (hitBody != null)
         {
-            Vector3 force = hitDirection.normalized * knockback;
-                            //+ Vector3.up;// * upwardForce;
 
-            hitBody.AddForceAtPosition(
-                force,
-                hitPoint,
-                ForceMode.Impulse
-            );
+            
+            Vector3 force = hitDirection.normalized * knockback
+                            + Vector3.up * upwardForce;
+
+            foreach (Rigidbody bodies in ragdollBodies)
+            {
+                bodies.linearVelocity = force;
+            }
+
+            //hitBody.linearVelocity = force;
+
+            //hitBody.AddForceAtPosition(
+            //    force,
+            //    hitPoint,
+            //    ForceMode.Impulse
+            //);
         }
 
         // Restart the recovery timer after every hit.
