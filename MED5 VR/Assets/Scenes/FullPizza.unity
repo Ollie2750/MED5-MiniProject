@@ -403,6 +403,91 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 95cd9a2d7f96341bfbe8c22640197641, type: 3}
+--- !u!1001 &1839088805
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8137602144884351165, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1e0a13c136341b64cb978200fd9e56a7, type: 2}
+    - target: {fileID: 919132149155446097, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_Name
+      value: NadiaTemplateplz
+      objectReference: {fileID: 0}
+    - target: {fileID: 1050135703514554785, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1e0a13c136341b64cb978200fd9e56a7, type: 2}
+    - target: {fileID: 4576826799210226696, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 105.69999
+      objectReference: {fileID: 0}
+    - target: {fileID: 4576826799210226696, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 105.69999
+      objectReference: {fileID: 0}
+    - target: {fileID: 4576826799210226696, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 105.69999
+      objectReference: {fileID: 0}
+    - target: {fileID: 4576826799210226696, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4576826799210226696, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 93faa31d1f9e8b1439bb5f81dbab2f52, type: 3}
 --- !u!1 &1865724396
 GameObject:
   m_ObjectHideFlags: 0
@@ -631,3 +716,4 @@ SceneRoots:
   - {fileID: 1312482719}
   - {fileID: 905413318}
   - {fileID: 827528103}
+  - {fileID: 1839088805}
