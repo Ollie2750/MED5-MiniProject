@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 35620acbfe3fb4d4bb9c75adebd81222
+guid: 93faa31d1f9e8b1439bb5f81dbab2f52
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
@@ -99,66 +99,6 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Material.005
     second: {fileID: 2100000, guid: f2c11b38d56e15e448464328205c5d70, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.010
-    second: {fileID: 2100000, guid: cf67797baa00cab45b2b2ca0696a8688, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.011
-    second: {fileID: 2100000, guid: 5de5a75cf53e8b140a7bd0f719a74a11, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.012
-    second: {fileID: 2100000, guid: 2ec30782d66a748438b34843c3c85d9d, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.013
-    second: {fileID: 2100000, guid: 80787bd05c7107541a110989f7d8cd5a, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.014
-    second: {fileID: 2100000, guid: 01115b9ecd901024596fb25a2da4c69b, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.015
-    second: {fileID: 2100000, guid: a84836e29262a494baad3c48f431877f, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.016
-    second: {fileID: 2100000, guid: 4ea50a12e04935343b44b75c3971506e, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.017
-    second: {fileID: 2100000, guid: 545cd23aafe33e240abf072c3431ecbd, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.018
-    second: {fileID: 2100000, guid: 3002c587c1a03f644ab6ac71b86663d0, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.019
-    second: {fileID: 2100000, guid: 1bc3b58ebb89af844a11021fb1201941, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.020
-    second: {fileID: 2100000, guid: d06bd065e0113374380bcae922148535, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.021
-    second: {fileID: 2100000, guid: 5115ed6986ababd4fbeb0c0f59ad75ee, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -657,6 +597,66 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Material.148
+    second: {fileID: 2100000, guid: b447fc35690fe144db886cfc74f66588, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.149
+    second: {fileID: 2100000, guid: 7883af873a403cc4abfaac6bff23a19d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.150
+    second: {fileID: 2100000, guid: 590e5ba35167b2343abc4b6d739d60b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.151
+    second: {fileID: 2100000, guid: ca8ffb2b3f98b6f4785866bf658dea94, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.152
+    second: {fileID: 2100000, guid: fb7d44e18751a7c41b6f385373a001f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.153
+    second: {fileID: 2100000, guid: eec7e2a9e905a9946b97b04d3973c580, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.154
+    second: {fileID: 2100000, guid: 1d0c9bbab51e61247a757b3aafd4407a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.155
+    second: {fileID: 2100000, guid: 35307977641dd7c45947efb3934a27e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.156
+    second: {fileID: 2100000, guid: 5fb374bbc82e57344b32012058683943, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.157
+    second: {fileID: 2100000, guid: 10fd0876ac33dab419d90132ba438da8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.158
+    second: {fileID: 2100000, guid: cdba9c6f09e418f4ea6a6dbdc27d6c71, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.159
+    second: {fileID: 2100000, guid: ae3b4b69f07810645bc446c4d860ae0f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Mountain
     second: {fileID: 2100000, guid: bd113b0f4d9de7541a4817a0a3ee5152, type: 2}
   - first:
@@ -678,77 +678,77 @@ ModelImporter:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: BARK1
-    second: {fileID: 2800000, guid: 17bbf7def6cfb184c89ac68b77bbc12b, type: 3}
+    second: {fileID: 2800000, guid: 38970dbef48508e41bb908c537f587af, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: BARK1.001
-    second: {fileID: 2800000, guid: 68ec4f3b849064d419b36566eaf41208, type: 3}
+    second: {fileID: 2800000, guid: e5040089afad1254e82695d10110e0a7, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: BARK1.002
-    second: {fileID: 2800000, guid: 1407e0081a0101a439376bb7723783df, type: 3}
+    second: {fileID: 2800000, guid: 85e7b4c8624fa8b45aa020453ab90b76, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: BARK1.003
-    second: {fileID: 2800000, guid: 9aa0fa809ea5b2245bef86ac7c777287, type: 3}
+    second: {fileID: 2800000, guid: 853161691f487b94cbf2a91a9a55b29b, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: BARK1.004
-    second: {fileID: 2800000, guid: 1bf80134267fe5b4e91bd171d9e36435, type: 3}
+    second: {fileID: 2800000, guid: 559c181eb3bfe1b4bb25bcc3538cbb5f, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: BARK1.005
-    second: {fileID: 2800000, guid: 277d84a1ae01ec7499a22d48762b1e00, type: 3}
+    second: {fileID: 2800000, guid: 1389026f56abe384b8157e878a4ff22d, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: BARK1.007
-    second: {fileID: 2800000, guid: b3a38a246b3e2084693d2dad447545e8, type: 3}
+    second: {fileID: 2800000, guid: b2b8d02bfcc0e2b4d96498aa0a320b9e, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: Mountain snow
-    second: {fileID: 2800000, guid: fef3cc71f74b6a947b50c8e2beaef643, type: 3}
+    second: {fileID: 2800000, guid: d6cc47e83bbe19a41aa129d5bc35c772, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: leaf1
-    second: {fileID: 2800000, guid: 6ea90987837a0b94bad4e2734896dd7e, type: 3}
+    second: {fileID: 2800000, guid: 121221bdb1d172645886036b840a54c3, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: leaf1.001
-    second: {fileID: 2800000, guid: e47d487241d1ec44495dba05479f8622, type: 3}
+    second: {fileID: 2800000, guid: a17723e90aed3d349a373fc29befe8dd, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: leaf1.002
-    second: {fileID: 2800000, guid: 139cecec55677944aa017ad6c61939b7, type: 3}
+    second: {fileID: 2800000, guid: 354c286995b9c2545a1e16076ee0bca7, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: leaf1.003
-    second: {fileID: 2800000, guid: 81de6d6c92607214aa7a16bb078f654d, type: 3}
+    second: {fileID: 2800000, guid: 4076661dccd9ac14489e293562de84d6, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: leaf1.004
-    second: {fileID: 2800000, guid: 7d8eeb4d130ee2d45add29c49ff85ccf, type: 3}
+    second: {fileID: 2800000, guid: 298d81311bd48b64aacb1da2f5c660c4, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: leaf1.005
-    second: {fileID: 2800000, guid: 32e258c8a5e6dea4a8a113601dc004b9, type: 3}
+    second: {fileID: 2800000, guid: ae6c5228e72c9f74baef789518a47bf1, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: leaf1.007
-    second: {fileID: 2800000, guid: c49273020ad234a42992e8ae9bda1384, type: 3}
+    second: {fileID: 2800000, guid: 3398ef4d6cca6974c835f3a0041edf59, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
