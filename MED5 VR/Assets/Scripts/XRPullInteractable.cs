@@ -126,7 +126,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Interactables
 
             if (_lineRenderer != null)
             {
-                _lineRenderer.SetPosition(0, _startPoint.localPosition);
+                //_lineRenderer.SetPosition(0, _startPoint.localPosition);
                 _lineRenderer.SetPosition(1, linePosition);
             }
         }
