@@ -146,8 +146,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArrowImpactHandler
   _explodeOnImpact: 1
   _stickDuration: 4
-  _minEmbedDepth: 0.05
-  _maxEmbedDepth: 0.15
+  _minEmbedDepth: 0
+  _maxEmbedDepth: 0
   _ignoreLayers:
     serializedVersion: 2
     m_Bits: 192

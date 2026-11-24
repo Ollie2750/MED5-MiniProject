@@ -39,18 +39,15 @@ public class ArrowImpactHandler : MonoBehaviour
         {
             HandleExplosion();
         }
-        else
-        {
-            HandleStick(collision);
-        }
+
+        HandleStick(collision);
     }
 
     private void HandleExplosion()
     {
         Debug.Log("Explosion Called");
 
-        if (_arrowMeshRenderer != null)
-            _arrowMeshRenderer.enabled = false;
+        //if (_arrowMeshRenderer != null) _arrowMeshRenderer.enabled = false;
 
         if (_impactGameObject != null)
             Instantiate(_impactGameObject, transform.position, Quaternion.identity);
