@@ -22,6 +22,15 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] private GameObject HauntedTarget;
     [SerializeField] private GameObject ForrestTarget;
     [SerializeField] private GameObject LavaTarget;
+    private int targetHitCount = 0;
+
+    [Header("Reset Things")]
+    [SerializeField] private GameObject startTargetParticals;
+    [SerializeField] private Target[] startTargetRings;
+    [SerializeField] private TMP_Text startTargetText;
+    [SerializeField] private string restartText;
+    
+
 
 
     
@@ -75,8 +84,18 @@ public class GameplayManager : MonoBehaviour
                 break;
 
         }
-
+        targetHitCount++;
         UpdateScore();
+
+        if(targetHitCount == 6)
+        {
+            startTargetParticals.SetActive(false);
+            foreach(Target t in startTargetRings)
+            {
+                t.Reset();
+            }
+            startTargetText.text = restartText;
+        }
     }
 
     private void UpdateScore()

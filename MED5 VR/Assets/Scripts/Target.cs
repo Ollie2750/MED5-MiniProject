@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Target : MonoBehaviour
 {
@@ -9,6 +10,8 @@ public class Target : MonoBehaviour
     [SerializeField] private bool StartTarget = false;
     [SerializeField] private GameObject particals;
 
+    private bool gameOngoing = false;
+
     private void Awake()
     {
         particals.SetActive(false);
@@ -17,7 +20,13 @@ public class Target : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         if (hit) return;
-        
+
+        if (gameOngoing)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            return;
+        }
+
         gameplayManager.TargetHit(ringNumber);
         foreach(Target target in rings)
         {
@@ -26,6 +35,7 @@ public class Target : MonoBehaviour
         if (StartTarget)
         {
             gameplayManager.StartGame();
+            gameOngoing = true;
         }
     }
 
@@ -33,5 +43,10 @@ public class Target : MonoBehaviour
     {
         hit = true;
         particals.SetActive(true);
+    }
+
+    public void Reset()
+    {
+        hit = false;
     }
 }

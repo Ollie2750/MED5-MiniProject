@@ -1372,7 +1372,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1, y: 1}
+  m_SizeDelta: {x: 1.09, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &279104821
 MonoBehaviour:
@@ -188296,6 +188296,15 @@ MonoBehaviour:
   HauntedTarget: {fileID: 1328605747}
   ForrestTarget: {fileID: 1998559827}
   LavaTarget: {fileID: 2126309096}
+  startTargetParticals: {fileID: 1412762681}
+  startTargetRings:
+  - {fileID: 2118926210}
+  - {fileID: 307546746}
+  - {fileID: 2083335097}
+  - {fileID: 571076728}
+  - {fileID: 307546743}
+  startTargetText: {fileID: 279104821}
+  restartText: TRY AGAIN
 --- !u!4 &1649364014
 Transform:
   m_ObjectHideFlags: 0
