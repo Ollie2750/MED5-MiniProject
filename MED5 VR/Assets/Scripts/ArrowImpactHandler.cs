@@ -55,7 +55,7 @@ public class ArrowImpactHandler : MonoBehaviour
         if (_impactGameObject != null)
             Instantiate(_impactGameObject, transform.position, Quaternion.identity);
 
-        Destroy(gameObject);
+        //Destroy(gameObject);  
     }
 
     private void HandleStick(Collision collision)

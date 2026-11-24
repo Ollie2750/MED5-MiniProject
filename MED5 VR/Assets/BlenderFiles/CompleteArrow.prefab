@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9048368058686504970}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Tail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 6178542699350938925}
   - component: {fileID: 7022263531218257125}
   - component: {fileID: 4468920820427271448}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: CompleteArrow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144,7 +144,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc35a1bd0887c1640b52d05a4d08b063, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowImpactHandler
-  _explodeOnImpact: 0
+  _explodeOnImpact: 1
   _stickDuration: 4
   _minEmbedDepth: 0.05
   _maxEmbedDepth: 0.15
@@ -152,7 +152,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   _tip: {fileID: 5532275585580382385}
-  _impactGameObject: {fileID: 0}
+  _impactGameObject: {fileID: 7860236713316652844, guid: 9e915668daf92ef4bad2c616789d5822, type: 3}
   _arrowMeshRenderer: {fileID: 6619851969665920751}
 --- !u!1 &5707068830510051166
 GameObject:
@@ -163,7 +163,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5532275585580382385}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -257,6 +257,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Arrow
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: eee6759caa8876a4f89ac0c190685622, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -283,6 +287,10 @@ PrefabInstance:
     - target: {fileID: 4670940418528325976, guid: 301b4b6ab37dde84c934b393be9f0914, type: 3}
       propertyPath: m_Name
       value: Trail
+      objectReference: {fileID: 0}
+    - target: {fileID: 4670940418528325976, guid: 301b4b6ab37dde84c934b393be9f0914, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5537412734724126953, guid: 301b4b6ab37dde84c934b393be9f0914, type: 3}
       propertyPath: m_LocalPosition.x
@@ -325,8 +333,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7489049694924271952, guid: 301b4b6ab37dde84c934b393be9f0914, type: 3}
+      propertyPath: m_Time
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7489049694924271952, guid: 301b4b6ab37dde84c934b393be9f0914, type: 3}
       propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
-      value: 0.004521996
+      value: 0.024419457
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
