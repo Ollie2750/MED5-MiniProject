@@ -1,11 +1,58 @@
 using UnityEngine;
 using TMPro;
+using System.Collections.Generic;
 
 public class GameplayManager : MonoBehaviour
 {
-    [SerializeField] private TMP_Text UI_ScoreText;
+    [Header("Score")]
+    [SerializeField] private TMP_Text[] UI_ScoreText;
     [SerializeField] private string ScoreText;
     private int currentScore;
+
+    [Header("Target Spawn Locations")]
+    [SerializeField] private Transform[] BeachSpawns;
+    [SerializeField] private Transform[] WinterSpawns;
+    [SerializeField] private Transform[] HauntedSpawns;
+    [SerializeField] private Transform[] ForrestSpawns;
+    [SerializeField] private Transform[] LavaSpawns;
+
+    [Header("Targets")]
+    [SerializeField] private GameObject BeachTarget;
+    [SerializeField] private GameObject WinterTarget;
+    [SerializeField] private GameObject HauntedTarget;
+    [SerializeField] private GameObject ForrestTarget;
+    [SerializeField] private GameObject LavaTarget;
+
+
+    
+    public void StartGame()
+    {
+        int rand = Random.Range(0, BeachSpawns.Length);
+        BeachTarget.transform.position = BeachSpawns[rand].position;
+        BeachTarget.transform.rotation = BeachSpawns[rand].rotation;
+
+        rand = Random.Range(0, WinterSpawns.Length);
+        WinterTarget.transform.position = WinterSpawns[rand].position;
+        WinterTarget.transform.rotation = WinterSpawns[rand].rotation;
+
+        rand = Random.Range(0, HauntedSpawns.Length);
+        HauntedTarget.transform.position = HauntedSpawns[rand].position;
+        HauntedTarget.transform.rotation = HauntedSpawns[rand].rotation;
+
+        rand = Random.Range(0, ForrestSpawns.Length);
+        ForrestTarget.transform.position = ForrestSpawns[rand].position;
+        ForrestTarget.transform.rotation = ForrestSpawns[rand].rotation;
+
+        rand = Random.Range(0, LavaSpawns.Length);
+        LavaTarget.transform.position = LavaSpawns[rand].position;
+        LavaTarget.transform.rotation = LavaSpawns[rand].rotation;
+
+        BeachTarget.SetActive(true);
+        WinterTarget.SetActive(true);
+        HauntedTarget.SetActive(true);
+        ForrestTarget.SetActive(true);
+        LavaTarget.SetActive(true);
+    }
 
     public void TargetHit(int ringNumber)
     {
@@ -34,6 +81,11 @@ public class GameplayManager : MonoBehaviour
 
     private void UpdateScore()
     {
-        UI_ScoreText.text = ScoreText + currentScore.ToString();
+        foreach(TMP_Text t in UI_ScoreText)
+        {
+            t.text = ScoreText + currentScore.ToString();
+        }
     }
+
+    
 }
