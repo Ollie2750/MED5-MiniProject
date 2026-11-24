@@ -8,7 +8,9 @@ public class GunManager : MonoBehaviour
 
     public void Shoot()
     {
-        GameObject newBullet = Instantiate(bullet, muzzleTransform);
+        GameObject newBullet = Instantiate(bullet);
+        newBullet.transform.position = muzzleTransform.position;
+        newBullet.transform.rotation = muzzleTransform.rotation;
         newBullet.GetComponent<Rigidbody>().AddForce(newBullet.transform.forward * bulletSpeed);
     }
 }
