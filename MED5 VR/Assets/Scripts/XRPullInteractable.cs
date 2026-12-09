@@ -23,6 +23,11 @@ namespace UnityEngine.XR.Interaction.Toolkit.Interactables
         private LineRenderer _lineRenderer;
         private IXRSelectInteractor _pullingInteractor;
 
+        [Header("Sound stuff")]
+        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioClip BowShootClip;
+        [SerializeField] private float shootVolume;
+
         protected override void Awake()
         {
             base.Awake();
@@ -43,6 +48,8 @@ namespace UnityEngine.XR.Interaction.Toolkit.Interactables
 
         public void Release()
         {
+            _audioSource.PlayOneShot(BowShootClip, shootVolume);
+
             PullActionReleased?.Invoke(pullAmount);
             PullEnded?.Invoke();
 
@@ -80,7 +87,14 @@ namespace UnityEngine.XR.Interaction.Toolkit.Interactables
             pullAmount = CalculatePull(pullPosition);
 
             if (previousPull != pullAmount)
+            {
+                _audioSource.Play();
                 PullUpdated?.Invoke(pullAmount);
+            } 
+            else
+            {
+                _audioSource.Pause();
+            }
 
             UpdateStringAndNotch();
             HandleHaptics();
@@ -90,12 +104,15 @@ namespace UnityEngine.XR.Interaction.Toolkit.Interactables
         {
             base.OnSelectEntered(args);
             SetPullInteractor(args);
+            _audioSource.Play();
+            _audioSource.Pause();
         }
 
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
             base.OnSelectExited(args);
             Release();
+            _audioSource.Stop();
         }
 
         private float CalculatePull(Vector3 pullPosition)
@@ -109,6 +126,8 @@ namespace UnityEngine.XR.Interaction.Toolkit.Interactables
 
             targetDirection.Normalize();
             float pullValue = Vector3.Dot(pullDirection, targetDirection) / maxLength;
+
+            _audioSource.time = _audioSource.clip.length * Mathf.Clamp(pullValue, 0f, 1f);
             return Mathf.Clamp(pullValue, 0f, 1f);
         }
 
