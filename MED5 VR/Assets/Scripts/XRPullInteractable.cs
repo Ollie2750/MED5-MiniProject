@@ -88,7 +88,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Interactables
 
             if (previousPull != pullAmount)
             {
-                _audioSource.Play();
+                _audioSource.Play(0);
                 PullUpdated?.Invoke(pullAmount);
             } 
             else
