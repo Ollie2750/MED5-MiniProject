@@ -25,8 +25,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Interactables
 
         [Header("Sound stuff")]
         [SerializeField] private AudioSource _audioSource;
-        [SerializeField] private AudioClip BowShootClip;
-        [SerializeField] private float shootVolume;
+        [SerializeField] private AudioSource BowShootSource;
 
         protected override void Awake()
         {
@@ -48,7 +47,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Interactables
 
         public void Release()
         {
-            _audioSource.PlayOneShot(BowShootClip, shootVolume);
+            BowShootSource.Play();
 
             PullActionReleased?.Invoke(pullAmount);
             PullEnded?.Invoke();

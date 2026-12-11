@@ -10,6 +10,8 @@ public class Target : MonoBehaviour
     [SerializeField] private bool StartTarget = false;
     [SerializeField] private GameObject particals;
 
+    [SerializeField] private AudioSource targetAudioSource;
+
     private bool gameOngoing = false;
 
     private void Awake()
@@ -37,6 +39,8 @@ public class Target : MonoBehaviour
             gameplayManager.StartGame();
             gameOngoing = true;
         }
+
+        targetAudioSource.Play();
     }
 
     public void MarkAsHit()
